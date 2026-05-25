@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ucapan Ulang Tahun</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffdee9 0%, #b5fffc 100%);
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* Judul */
+    h1.title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 20px 0 10px;
+      color: #ff0055;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    p.instruction {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* Container Balon */
+    #balloon-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 80vh;
+      gap: 15px;
+      padding: 20px;
+    }
+
+    /* Balon */
+    .balloon {
+      width: 330px;
+      height: 400px;
+      background: radial-gradient(circle at 50% 30%, #ff7eb3, #ff758c);
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-weight: bold;
+      color: white;
+      font-size: 180px;
+
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+      transition: transform 0.2s;
+      animation: floating 2s ease-in-out infinite;
+    }
+
+    .balloon:hover {
+      transform: scale(1.05);
+    }
+
+    /* Tali Balon */
+    .balloon:after {
+      content: "";
+      width: 2px;
+      height: 100px;
+
+      background: repeating-linear-gradient(
+        to bottom,
+        #555,
+        #555 5px,
+        transparent 5px,
+        transparent 10px
+      );
+
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Animasi Balon */
+    @keyframes floating {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* Halaman Utama */
+    #main-content {
+      display: none;
+      padding: 50px 20px;
+      min-height: 100vh;
+      animation: fadeIn 1s ease;
+    }
+
+    /* Slider Foto */
+    .photo-slider{
+      width:100%;
+      overflow:hidden;
+      margin-bottom:40px;
+      padding:20px 0;
+    }
+
+    .slide-track{
+      display:flex;
+      width:calc(250px * 10);
+      animation:scroll 25s linear infinite;
+      gap:20px;
+    }
+
+    .slide-track img{
+      width:250px;
+      height:180px;
+      object-fit:cover;
+
+      border-radius:20px;
+
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+      transition:transform .3s;
+    }
+
+    .slide-track img:hover{
+      transform:scale(1.08);
+    }
+
+    @keyframes scroll{
+
+      0%{
+        transform:translateX(0);
+      }
+
+      100%{
+        transform:translateX(calc(-250px * 5));
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .hero-text {
+      font-size: 1.2rem;
+      text-align: left;
+    }
+
+    .hero-text h2 {
+      font-size: 2.5rem;
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      margin: 5px 0;
+    }
+
+    .hero-img {
+      text-align: center;
+    }
+
+    .hero-img img {
+      width: 540px;
+      max-width: 100%;
+      border-radius: 20px;
+
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+      opacity: 0;
+      transform: scale(0.8);
+
+      animation: fadeZoom 1s forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeZoom {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Pesan */
+    .message {
+      margin-top: 50px;
+      padding: 30px;
+
+      background: white;
+      border-radius: 20px;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+      line-height: 1.8;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall 5s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Ledakan */
+    .pop {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explode 0.8s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform:
+          translate(var(--x), var(--y))
+          scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkle */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      pointer-events: none;
+      animation: sparkleAnim 1s linear forwards;
+    }
+
+    @keyframes sparkleAnim {
+      from {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Fade */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      .hero{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text{
+        text-align:center;
+      }
+
+      .balloon{
+        width:220px;
+        height:270px;
+        font-size:100px;
+      }
+
+      h1.title{
+        font-size:2rem;
+      }
+
+      .hero-text h2{
+        font-size:2rem;
+      }
+
+      .slide-track img{
+        width:180px;
+        height:130px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Judul -->
+  <h1 class="title">SELAMAT ULANG TAHUN</h1>
+  <p class="instruction">🎈 Pecahkan balon di bawah ini 🎈</p>
+
+  <!-- Balon -->
+  <div id="balloon-container"></div>
+
+  <!-- Halaman Utama -->
+  <div id="main-content">
+
+    <!-- Musik -->
+    <audio id="birthday-song" loop>
+      <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Slider Foto -->
+    <div class="photo-slider">
+
+      <div class="slide-track">
+
+        <img src="foto1.jpeg">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+        <img src="foto4.jpeg">
+        <img src="foto5.jpeg">
+
+        <!-- Duplicate -->
+        <img src="foto1.jpeg">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+        <img src="foto4.jpeg">
+        <img src="foto5.jpeg">
+
+      </div>
+
+    </div>
+
+    <div class="hero">
+
+      <div class="hero-text">
+        <h2>Selamat Ulang Tahun, SHARON PUTRI DANTJE 🎂</h2>
+
+        <p>Hari ini adalah hari spesialmu ✨</p>
+        <p>Semoga panjang umur, sehat selalu, dan penuh kebahagiaan.</p>
+        <p>God bless you 🙏</p>
+      </div>
+
+      <div class="hero-img">
+        <img src="HBD.jpeg" alt="Foto Ulang Tahun">
+      </div>
+
+    </div>
+
+    <div class="message">
+      Hai kak, selamat ulang tahun ya 🎉 <br><br>
+
+      Semoga diumur yang ke 22 ini semakin dalam penyertaan TUHAN selalu ya.
+      diumur yang semakin dewasa ini semoga di tambah-tambahkan juga setiap hal yang ingin dicapai. 
+      dalam kuliah, skripsi, pekerjaan, dan keluarga semoga selalu lancar dan baik
+
+      <br><br>
+
+      Semoga setiap langkahmu penuh berkah,
+      rezeki yang berlimpah,
+      sahabat yang setia,
+      serta keluarga yang selalu mendukungmu.
+
+      <br><br>
+
+      Jangan pernah berhenti bermimpi
+      dan terus melangkah maju.
+
+      <br><br>
+
+      Selamat bertambah usia,
+      semoga semua harapan indahmu terwujud ✨
+
+      <br><br>
+
+      Jangan lupa untuk tersenyum
+      dan bahagia selalu ya 💖
+    </div>
+
+  </div>
+
+  <script>
+
+    const balloonContainer =
+      document.getElementById("balloon-container");
+
+    const mainContent =
+      document.getElementById("main-content");
+
+    let currentBalloon = 1;
+
+    const totalBalloons = 22;
+
+    // Tampilkan balon
+    function showBalloon(number){
+
+      const balloon = document.createElement("div");
+
+      balloon.className = "balloon";
+
+      balloon.textContent = number;
+
+      balloon.addEventListener("click", (e)=>{
+
+        // Efek ledakan
+        createExplosion(e.clientX, e.clientY);
+
+        // Hapus balon
+        balloon.remove();
+
+        // Balon berikutnya
+        if(number < totalBalloons){
+
+          showBalloon(number + 1);
+
+        } else {
+
+          balloonContainer.style.display = "none";
+
+          mainContent.style.display = "block";
+
+          // Play Lagu
+          document.getElementById("birthday-song").play();
+
+          launchConfetti();
+        }
+      });
+
+      balloonContainer.appendChild(balloon);
+    }
+
+    // Mulai
+    showBalloon(currentBalloon);
+
+    // Confetti
+    function launchConfetti(){
+
+      for(let i=0; i<100; i++){
+
+        const conf = document.createElement("div");
+
+        conf.classList.add("confetti");
+
+        conf.style.left =
+          Math.random() * window.innerWidth + "px";
+
+        conf.style.backgroundColor =
+          `hsl(${Math.random()*360},100%,50%)`;
+
+        conf.style.animationDuration =
+          2 + Math.random() * 3 + "s";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{
+          conf.remove();
+        },5000);
+      }
+    }
+
+    // Ledakan Balon
+    function createExplosion(x,y){
+
+      // Partikel
+      for(let i=0; i<25; i++){
+
+        const particle = document.createElement("div");
+
+        particle.classList.add("pop");
+
+        particle.style.left = x + "px";
+        particle.style.top = y + "px";
+
+        particle.style.backgroundColor =
+          `hsl(${Math.random()*360},100%,50%)`;
+
+        particle.style.setProperty(
+          "--x",
+          `${(Math.random()-0.5)*300}px`
+        );
+
+        particle.style.setProperty(
+          "--y",
+          `${(Math.random()-0.5)*300}px`
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(()=>{
+          particle.remove();
+        },800);
+      }
+
+      // Sparkle
+      for(let i=0; i<15; i++){
+
+        const sparkle = document.createElement("div");
+
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left =
+          x + (Math.random()-0.5)*120 + "px";
+
+        sparkle.style.top =
+          y + (Math.random()-0.5)*120 + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(()=>{
+          sparkle.remove();
+        },1000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
